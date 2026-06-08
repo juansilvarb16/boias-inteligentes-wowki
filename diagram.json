@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "author": "idh4m ism4il",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 28.8, "left": -23.96, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -83.26,
+      "left": 249.83,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot2", "top": -39.7, "left": -240.2, "attrs": {} },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc1",
+      "top": 300.2,
+      "left": -394.2,
+      "attrs": {}
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 286, "left": 192, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -141.6,
+      "left": 1.8,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": -42, "left": -313, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": 59.1,
+      "left": 226.3,
+      "attrs": { "distance": "266" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 492.8,
+      "left": -258.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led-ring",
+      "id": "ring1",
+      "top": 413.44,
+      "left": 20.39,
+      "attrs": { "pixels": "16" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 216,
+      "left": -134.95,
+      "rotate": 90,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -42,
+      "left": -428.2,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": -42,
+      "left": -389.8,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led4",
+      "top": -42,
+      "left": -351.4,
+      "attrs": { "color": "blue" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "oled1:GND", "esp:GND.2", "black", [ "v-28.8", "h-172.8", "v172.8" ] ],
+    [ "pot2:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "pot2:SIG", "esp:27", "green", [ "v0" ] ],
+    [ "pot2:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "oled1:SCL", "esp:22", "green", [ "v-38.4", "h-201.3", "v201.6" ] ],
+    [ "oled1:SDA", "esp:21", "green", [ "v-48", "h-220.73", "v240" ] ],
+    [ "oled1:VCC", "esp:5V", "red", [ "v-19.2", "h-172.65", "v307.2", "h-144.15" ] ],
+    [ "ntc1:GND", "esp:GND.1", "black", [ "h48", "v-105.6" ] ],
+    [ "servo1:GND", "esp:GND.2", "black", [ "h-28.8", "v-230.4" ] ],
+    [ "servo1:V+", "esp:5V", "green", [ "h-153.6", "v-28.7", "h-86.4", "v-86.4" ] ],
+    [ "esp:18", "servo1:PWM", "green", [ "h28.8", "v172.8" ] ],
+    [ "bz1:2", "esp:33", "green", [ "v38.4", "h-86.8", "v144" ] ],
+    [ "led1:A", "esp:14", "green", [ "v0" ] ],
+    [ "ultrasonic1:VCC", "esp:5V", "red", [ "v86.4", "h-307.2" ] ],
+    [ "ultrasonic1:GND", "esp:GND.2", "black", [ "v0", "h75.6", "v-105.6", "h-278.4", "v-28.8" ] ],
+    [ "ultrasonic1:TRIG", "esp:5", "green", [ "v28.8", "h-182.8", "v-76.8" ] ],
+    [ "esp:17", "ultrasonic1:ECHO", "green", [ "h57.6", "v76.8", "h172.8" ] ],
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h0", "v-345.6" ] ],
+    [ "ldr1:GND", "esp:GND.1", "black", [ "h19.2", "v-230.8" ] ],
+    [ "ldr1:AO", "esp:13", "green", [ "v-10.3", "h57.45" ] ],
+    [ "ring1:GND", "esp:GND.1", "black", [ "v19.2", "h-105.6", "v-384" ] ],
+    [ "ring1:VCC", "esp:5V", "red", [ "h-96", "v-316.8" ] ],
+    [ "led1:C", "esp:GND.1", "green", [ "v0" ] ],
+    [ "bz1:1", "esp:GND.2", "green", [ "v57.6", "h48" ] ],
+    [ "ring1:DIN", "esp:16", "green", [ "v28.8", "h76.8", "v-201.6", "h-57.6", "v-211.2" ] ],
+    [ "ntc1:OUT", "r1:2", "green", [ "h0" ] ],
+    [ "ntc1:VCC", "esp:5V", "red", [ "h76.8", "v-67.2" ] ],
+    [ "r1:1", "esp:26", "green", [ "h0", "v-48" ] ],
+    [ "led3:C", "esp:GND.1", "green", [ "v0" ] ],
+    [ "led4:C", "esp:GND.1", "green", [ "v0" ] ],
+    [ "led2:C", "esp:GND.1", "green", [ "v0" ] ],
+    [ "led2:A", "esp:32", "green", [ "v0" ] ],
+    [ "led3:A", "esp:12", "green", [ "v0" ] ],
+    [ "led4:A", "esp:25", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
