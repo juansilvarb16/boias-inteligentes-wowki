@@ -1,6 +1,7 @@
 # boias-inteligentes-wowki
 
 
+
 ## Estrutura do Circuito
 
 O Ocean Sentinel utiliza uma placa ESP32 como unidade central de processamento, responsável por coletar dados dos sensores, calcular o Índice de Risco de Acúmulo (IRA) e acionar dispositivos visuais e sonoros de alerta.
@@ -106,3 +107,10 @@ Conforme o resultado obtido:
 ## Objetivo da Solução
 
 O Ocean Sentinel é uma boia inteligente inspirada em sistemas reais de monitoramento oceânico e no uso de dados espaciais, como os fornecidos pelo satélite Sentinel-3. A solução busca auxiliar na identificação de áreas com potencial acúmulo de resíduos marinhos por meio da combinação de sensores ambientais e um modelo de cálculo de risco, apoiando ações de monitoramento e limpeza dos oceanos.
+
+### ao adotar sua boia no site 
+
+leia:
+*as boias sao apenas para monitoramento não são controlaveis 
+*para comunidade costeira deve ser necessario o uso do programa phyton calculadora IRA
+*os status e saúde da boia devem ser acompanhadas pelo usuario e relatada para a plataforma 
