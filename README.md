@@ -1,6 +1,13 @@
 # boias-inteligentes-wowki
 
+Autores 
+ESPU1
 
+Juan Silva Ribeiro - RM 574190 
+
+ Murilo Ribeiro Vasconcellos - RM 569614 
+
+ Daniel Muniz Campos de Lima - 573683 
 
 ## Estrutura do Circuito
 
